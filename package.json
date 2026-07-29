@@ -1,0 +1,22 @@
+{
+  "name": "statico",
+  "version": "1.0.0",
+  "description": "Upload a zip of a static site, get a live endpoint.",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.1"
+  }
+}

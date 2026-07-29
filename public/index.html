@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>statico — publish a zipped static site</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▣</span>
+        <div>
+          <h1>statico</h1>
+          <p>Drop a zip, get a URL.</p>
+        </div>
+      </div>
+      <button id="logout" class="ghost" hidden>Sign out</button>
+    </header>
+
+    <main>
+      <!-- Token gate -->
+      <section id="auth" class="card" hidden>
+        <h2>Sign in</h2>
+        <p class="muted">
+          Enter the admin username and password configured for this instance.
+        </p>
+        <form id="auth-form">
+          <input
+            id="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Username"
+            required
+          />
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Password"
+            required
+          />
+          <button type="submit" class="primary">Sign in</button>
+        </form>
+        <p id="auth-error" class="error" hidden></p>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboard" hidden>
+        <form id="upload-form" class="card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a zip file">
+            <input id="file" type="file" accept=".zip,application/zip" hidden />
+            <div class="dz-idle">
+              <strong>Drop your .zip here</strong>
+              <span class="muted">or click to browse — must contain an <code>index.html</code></span>
+            </div>
+            <div class="dz-file" hidden>
+              <strong id="file-name"></strong>
+              <span id="file-size" class="muted"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Custom path <span class="muted">(optional)</span></span>
+              <div class="prefixed">
+                <span id="prefix-hint" class="prefix">/s/</span>
+                <input
+                  id="slug"
+                  type="text"
+                  pattern="[a-z0-9][a-z0-9-]{1,39}"
+                  placeholder="auto-generated"
+                />
+              </div>
+            </label>
+            <label class="checkbox">
+              <input id="overwrite" type="checkbox" />
+              <span>Replace if the path already exists</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary" id="publish">Publish</button>
+            <span id="limits" class="muted small"></span>
+          </div>
+
+          <div id="progress" class="progress" hidden><div id="bar"></div></div>
+          <p id="upload-error" class="error" hidden></p>
+          <p id="upload-ok" class="success" hidden></p>
+        </form>
+
+        <div class="list-head">
+          <h2>Published sites</h2>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <div id="sites" class="sites"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

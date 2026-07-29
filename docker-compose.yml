@@ -1,0 +1,36 @@
+services:
+  statico:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Required in production. Generate with: npm run hash-password -- "your-password"
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-168}
+      # Absolute base URL of this deployment, used when printing site links.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      SITE_PREFIX: ${SITE_PREFIX:-s}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_EXTRACTED_MB: ${MAX_EXTRACTED_MB:-200}
+      MAX_FILES: ${MAX_FILES:-2000}
+      SANDBOX_SITES: ${SANDBOX_SITES:-true}
+      SPA_FALLBACK: ${SPA_FALLBACK:-false}
+    ports:
+      - "3000:3000"
+    volumes:
+      - statico-data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  statico-data:
